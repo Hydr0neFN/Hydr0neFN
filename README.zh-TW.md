@@ -1,110 +1,69 @@
 [English](README.md) · **繁體中文**
 
-# Yu-I Juan — 東西壞了，我會查到底，然後寫下來
+# Yu-I Juan
 
-荷蘭 Groningen [Hanze 應用科學大學](https://www.hanze.nl/)電機工程二年級 🇳🇱，台灣人。
-平常做嵌入式硬體和自架的小系統，最喜歡的是那種「這沒道理啊」的故障。
+我做些小電子作品、自己架伺服器，也花很多時間搞懂那些「看起來正常、其實有問題」的東西。
+目前在荷蘭 Groningen 的 [Hanze](https://www.hanze.nl/) 念電機。這裡大多數專案都是從家裡的小事開始的：
+盆栽沒人澆水、通風機的無線訊號鎖住了、筆電裡有顆晶片一直閒著。
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/smart-pet-door"><img src="img/pet-door.jpg" alt="一隻狗從打開的雙扇寵物門往外看"></a><br><b>寵物門</b>：有氣密、馬達開關，展示時真的請了狗來走</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ReactionTimeDuel"><img src="img/reaction-duel.jpg" alt="鋁製手提箱，裡面有五個 LED 燈環、螢幕和四支有線握把"></a><br><b>反應速度對戰</b>：整台裝在手提箱裡，四人同玩，入選 Hanze Open Day 展出</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="四盞環形燈照著水桶裡的羅勒，左邊是控制板"></a><br><b>羅勒</b>：什麼時候澆水由它自己決定</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="橘色的 LED 控制板，上面有 ESP32-C3 模組和螺絲端子"></a><br><b>LED 控制器</b>：和別人合作畫的 PCB。我加的 USB-C 輸入燒過好幾顆晶片，原因寫在 README</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ili9341-dead-quarter"><img src="img/dead-quarter.jpg" alt="螢幕右邊四分之一殘留舊色塊，自我測試的文字卻顯示 OK"></a><br><b>螢幕</b>：四分之一壞掉，自我測試卻全過</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/PCDeskCYD"><img src="img/desk-panel.jpg" alt="拿在手上的觸控面板，按鈕可以控制書房的燈和冷氣"></a><br><b>桌上面板</b>：開關電燈和冷氣</td>
+</tr>
+</table>
+
+## 先看故事
+
+- **桌子一撞就當機的 Pi。** log 是空的，因為 log 就存在斷線的那顆硬碟上。我猜錯兩次才修好，現在 22 秒就能自己恢復。→ [rpi4-usb-ssd-resilience](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
+- **一直當機、ping 卻都有回的板子。** 回 ping 的是更底層的網路堆疊，輪不到我的程式，所以 ping 得到也不能證明什麼。觸發條件找到了，背後的機制還沒查清楚。→ [basil-growbox](https://github.com/Hydr0neFN/basil-growbox)
+- **壞了四分之一還說 PASS 的螢幕。** 測試只會讀回自己剛畫的地方。→ [ili9341-dead-quarter](https://github.com/Hydr0neFN/ili9341-dead-quarter)
+- **固定 IP 真的能降 ping 嗎？** 我在同一條線路上同時量兩種帳號。中位數一樣，差在突然飆高的次數。→ [hinet-dual-path-probe](https://github.com/Hydr0neFN/hinet-dual-path-probe)
+
+## 在自己的硬體上跑 AI
+
+![llama.cpp 在一張 RX 9070 XT 上的速度，從官方版到我的版本：單一請求從每秒 130 tokens 提高到 205](https://raw.githubusercontent.com/Hydr0neFN/rx9070xt-llm-speed/main/docs/img/speed-ladder.png)
+
+- [rx9070xt-llm-speed](https://github.com/Hydr0neFN/rx9070xt-llm-speed)：一張電競顯示卡跑 35B 模型能跑多快。單一請求從 130 提高到 205 tok/s；四個請求同時跑就沒有變快，README 也照實寫。
+- [xdnakit](https://github.com/Hydr0neFN/xdnakit)：讓 Ryzen 筆電裡閒著的 NPU 有事做。Whisper-large encoder 每處理 30 秒音訊，CPU 時間從大約 13 秒降到 0.17 秒。
+- [vk-amd-kit](https://github.com/Hydr0neFN/vk-amd-kit)：給新一代 Radeon 用的四個 llama.cpp Vulkan patch。加起來快 2 %，不多，但交錯測了六輪，每輪都比較快。
+- [colab-llmpoc-public](https://github.com/Hydr0neFN/colab-llmpoc-public)：同一個模型在租來的 Colab GPU 上跑的測試腳本。
+
+## 桌上和牆上的東西
 
 | | |
 |---|---|
-| **正在找** | 測試、驗證或量測方面的實習，2027 年 7 月到 2028 年 1 月，荷蘭或台灣都可以 |
-| **拿手的事** | 在實體硬體上抓故障、嵌入式韌體（ESP32 / ESP8266）、KiCad 從電路圖畫到 bring-up、單板電腦上的 Linux |
-| **證照** | **VOL-VCA**（荷蘭主管級安全證照）· APCS · IELTS 7.0 / C1 |
-| **語言** | 中文（母語）· 英文（C1）· 德文（A2） |
-| **經歷** | 🇹🇼 台灣 → 🇩🇪 德國交換一年 '21–'22 → 🇳🇱 荷蘭 |
+| [room-presence](https://github.com/Hydr0neFN/room-presence) | 我現在在房間的哪一區？用 WiFi 訊號變化加上手機藍牙，在 Home Assistant 裡判斷 |
+| [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD) | 上面那塊桌上面板的荷蘭版：ESP32 觸控螢幕、LVGL、Home Assistant |
+| [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt) | 把小米螢幕掛燈接進 Home Assistant。這是 fork，我加了空氣感測器，也修了穩定性問題 |
+| [powermon](https://github.com/Hydr0neFN/powermon) | 數電表閃了幾下，換算成瓦數 |
+| [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen) | 會量 CO₂ 濃度的檯燈，和裝了人體雷達的廚房燈 |
+| [Duco](https://github.com/Hydr0neFN/Duco) | 想用 868 MHz 跟通風機溝通。訊號錄到了，卡在哪裡也寫在筆記裡 |
+| [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest) | 用兩顆鏡頭瞄準聚光燈（太不穩定，先擱著），以及反應遊戲組裝前的硬體測試 |
 
-## 我怎麼做事
+## 小工具
 
-```
- symptom ──> measure ──> kill a hypothesis ──> root cause ──> write-up
-                 ^               |                               |
-                 └── next one ───┘              open items stay marked open
-```
-
-症狀 → 量測 → 推翻一個假設 → 找到根因 → 寫成紀錄；還沒查清楚的地方就標成未解。
-下面每個 repo 都照這個流程走。我自己判斷錯的地方，紀錄裡也會寫出來。
-
-## 先看這四個：故障調查
-
-| Repo | 症狀 | 量出來的結果 | 結論 |
-|---|---|---|---|
-| [rpi4-usb-ssd-resilience](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience) | 桌子一被撞到，Pi 4 就當機，log 裡卻什麼都沒有。 | journal 就存在那顆會斷線的硬碟上，硬碟一掉，證據跟著消失。總共四個問題，只有一個一眼看得出來。 | 現在 22 秒內自動復原。驗證時又抓到三個 bug。 |
-| [basil-growbox](https://github.com/Hydr0neFN/basil-growbox) | ESP8266 一小時重開好幾次，ping 卻一直在 1–2 ms 內回應。 | 回 ping 的是底層網路堆疊，跟主程式無關，所以「ping 得到」什麼都不能證明。三個推論被推翻，其中一個是量到 3V3 電源軌有 3.29 V 才排除的。 | 觸發條件找到了：23 小時 0 次當機，第二個 API client 一連上，3 分鐘內 3 次。機制還沒查清，README 也照實寫。 |
-| [ili9341-dead-quarter](https://github.com/Hydr0neFN/ili9341-dead-quarter) | 2.8 吋螢幕有四分之一永遠不更新，螢幕上的自我測試卻全部 **PASS**。 | 測試讀回的就是它自己剛畫的那一塊。同一塊板子、同一份原始碼編出兩個 build，問題就鎖定在 build 設定上。 | 一個 build 壞、一個正常，原始碼完全相同。 |
-| [hinet-dual-path-probe](https://github.com/Hydr0neFN/hinet-dual-path-probe) | 固定 IP 真的能降低遊戲 ping 嗎？ | 同一條線路上的兩種帳號同時量，走的是 Source 2 遊戲實際使用的 UDP 路徑。 | ping 中位數完全相同，差別在尾端：浮動 IP 每 6 筆有 1 筆超過 60 ms，固定 IP 是每 868 筆 1 筆。資料每小時更新。 |
-
-## 硬體與韌體
-
-| 專案 | 內容 | 我負責的部分 |
-|---|---|---|
-| [smart-pet-door](https://github.com/Hydr0neFN/smart-pet-door) | ThermaPaw：有氣密、用馬達開關的寵物門，減少冷暖氣流失。ESP32-C6、TMC2130 步進馬達、LD2410 雷達、ToF。 | 大一 Capstone，擔任組長。現場展示時請了真的狗來走。 |
-| [LightController](https://github.com/Hydr0neFN/LightController) | USB-C PD LED 控制器 PCB V2。CH224K PD sink、AP63205 buck、ESP32-C3。 | 用 KiCad 畫電路圖、layout，送廠打樣，再 bring-up。 |
-| [ReactionTimeDuel](https://github.com/Hydr0neFN/ReactionTimeDuel) | 四人反應速度對戰遊戲，用 ESP-NOW 連無線搖桿。 | 入選 Hanze Open Day 展出。 |
-| [wholeTest](https://github.com/Hydr0neFN/wholeTest) | ReactionTimeDuel 的硬體整合測試：螢幕、主控 MCU、搖桿連線，組裝前先測。 | 每個部分先單獨驗過。 |
-| [Duco](https://github.com/Hydr0neFN/Duco) | 用 ESP8266 + CC1101 逆向一台通風主機的 868 MHz 訊號。 | 訊號有錄到，卡在加入程序的輪替金鑰，最後收掉。留著是因為「做不到」這個結果本身有用。 |
-| [CAMtest](https://github.com/Hydr0neFN/CAMtest) | 兩顆 ESP32-CAM 做立體視覺，用來瞄準聚光燈。 | 已擱置：放到實際環境裡太不穩定。 |
-| [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt) | 把小米螢幕掛燈接上 Home Assistant 的 ESP32 / ESP32-C3 橋接器。 | Fork：加了 BME280 + SCD41 感測器、PlatformIO build、OTA，還有連跑幾週後修掉的穩定性問題。 |
-
-## 家裡和桌上
-
-兩個國家、兩個據點的 Home Assistant 和 UniFi，都用 Docker 自架在單板電腦上。
-
-| 專案 | 內容 |
+| | |
 |---|---|
-| [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD) · [PCDeskCYD](https://github.com/Hydr0neFN/PCDeskCYD) | 接 Home Assistant 的 ESP32 觸控面板，LVGL 9 + PlatformIO |
-| [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen) | CO₂ 檯燈（SCD41、BME280）和 LD2410B 人體雷達，用 ESP-NOW 互連，接進 HomeKit |
-| [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) | 取代 JONSBO PC Monitor 的原生程式；驅動 USB HID 機殼螢幕，更省 CPU 和記憶體 |
-| [mousecal](https://github.com/Hydr0neFN/mousecal) | 在瀏覽器裡量出滑鼠感測器的旋轉角度並修正 |
-| [id4-tray](https://github.com/Hydr0neFN/id4-tray) | Audient iD4 MKII 的 Windows 系統匣工具：切取樣率和 ASIO buffer 大小 |
-| [tourplan](https://github.com/Hydr0neFN/tourplan) · [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app) | 自架的出遊工具：給最不熟 3C 的親戚也會用的挑日子工具，和手機優先的行程時間軸 |
-| [denba-app](https://github.com/Hydr0neFN/denba-app) | iPad 優先的 PWA：進銷存、試用和損益 |
-| [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator) | YouTube 字幕即時翻譯（DeepL + Google） |
-| [room-presence](https://github.com/Hydr0neFN/room-presence) | 用 ESP32 錨點的 WiFi CSI 和手機 BLE RSSI 判斷人在房間哪一區，在 Home Assistant 裡融合；量測結果和還沒解決的限制都寫在裡面 |
-| [powermon](https://github.com/Hydr0neFN/powermon) | ESP8266 韌體：用光電二極體數電表脈衝，把瓦數和 kWh 用 MQTT 送出去 |
-| [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance) | Windows 上的 mpv 設定：每部影片播放時挑出顯示卡撐得住的最好畫質，含著色器和動態補幀 |
+| [mousecal](https://github.com/Hydr0neFN/mousecal) | 滑鼠感測器有沒有裝歪？打開瀏覽器就能量出歪幾度 |
+| [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray) | 兩個輕量的 Windows 程式：一個取代 JONSBO 機殼螢幕的原廠軟體，一個是 Audient iD4 的系統匣工具 |
+| [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance) | mpv 設定：每部影片都挑顯示卡跑得動的最好畫質 |
+| [tourplan](https://github.com/Hydr0neFN/tourplan) · [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app) | 揪團出遊：先挑大家都有空的日子，當天再用手機看行程 |
+| [denba-app](https://github.com/Hydr0neFN/denba-app) | 給小公司在 iPad 上管庫存、銷售和試用 |
+| [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator) | 在 YouTube 上多一行即時翻譯字幕 |
 
-## AI 工具，每一步都有檢查
+## 讓語言模型互相檢查
 
-我讓語言模型分別當辯論的、動手的和審查的，每一步之間都卡一道檢查。
-有意思的是模型外面那層 harness。
-
-| 專案 | 功能 |
-|---|---|
-| [claude-bridges](https://github.com/Hydr0neFN/claude-bridges) | MCP 橋接：讓一個 agent 找其他模型，照固定格式、分角色來做審查 |
-| [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench) | LLM 基準測試：標準答案也當資料來管，逾時就算失敗，限制也都寫明 |
-| [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web) | 自架記憶庫的瀏覽器介面：免 build、ETag 衝突 diff、git 歷史 |
-| [trader](https://github.com/Hydr0neFN/trader) · 2026-10-10 退役 | 模擬交易機器人：多模型流程外面包一層寫死的 Python 安全護欄。6 個月 +7.06%，同期 SPY +12.68%，alpha t=0.35。已退役，檢討寫在 repo 裡。 |
-| [DOWTrade](https://github.com/Hydr0neFN/DOWTrade) | 同樣的做法用在期貨上，另外跑一組純規則（不靠模型）的對照組來比。已停止，最終數字在下面。 |
-
-## 常用工具
-
-**嵌入式** · `ESP32` `ESP8266` `Arduino` `PlatformIO` `ESPHome` `KiCad` `LVGL` `RF 868MHz` `ESP-NOW` `MQTT`
-**軟體** · `C/C++` `Python` `JavaScript` `C#` `Flask` `FastAPI` `Docker` `HomeKit`
-**設計與基礎設施** · `Fusion 360` `3D Printing` `Home Assistant` `UniFi` `Cloudflare` `Raspberry Pi`
-
-## 📊 附錄 —— 最終數字
-
-兩個交易機器人 [trader](https://github.com/Hydr0neFN/trader) 和
-[DOWTrade](https://github.com/Hydr0neFN/DOWTrade) 都已經停了。下面是最後一次的快照，時間是 2026-11-18 17:15 ET。
-Pi 上負責更新的 cron job 已經關掉，這些數字不會再變。
-
-> **最終快照** · 2026-11-18 17:15 ET · *RPi cron 最後一次執行*
->
-> | | Trader (Alpaca 模擬)<br>已於 2026-10-10 退役（最終） | DOWTrade (MYM 模擬)<br>已停止（最終） |
-> |---|---|---|
-> | 淨值 | $107,064.60 | $1,001,027.46 |
-> | 報酬率 | +7.06%（SPY +12.68%） | +4.11% |
-> | 淨損益 | — | $+1,027.46 |
-> | 持倉 | 24（已凍結，未平倉） | SHORT 3 |
-> | 當日損益 | — | — |
-> | 總交易次數 | — | 142 |
->
-> DOWTrade 報酬率以 $25,000 風險資本計算，而非模擬帳戶的 $1M 券商預設值 — 每筆風險預算僅 $250，對一百萬報價沒有意義。
-> 對照組：同一批 15m bar、同樣的 2×ATR 停損與部位大小，只把 LLM 決策換成 EMA(9/21) 交叉 → **$-3,759.65 / 275 筆**（勝率 26.2%，平均 -0.035R）。把 LLM 版本用**同一套成本模型**重算（每筆一跳逆向滑價 + 手續費）為 **$-1,264.18 / 148 筆**。上表的淨損益是歷史帳載值，未含成本模型 — 成本模型自 2026-09-09 起才對新倉位生效。
-> 兩邊樣本都遠不足以達到統計顯著；這是方向，不是結論。
-
-![權益曲線](equity_chart.svg)
+- [claude-bridges](https://github.com/Hydr0neFN/claude-bridges)：讓寫程式的 agent 去問其他模型的意見。[claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web) 是它們共用筆記的瀏覽器介面。
+- [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench)：標準答案由 solver 算出來的測驗，不讓模型自己改自己的考卷。
+- [trader](https://github.com/Hydr0neFN/trader) 和 [DOWTrade](https://github.com/Hydr0neFN/DOWTrade)：兩個模擬交易機器人，都停了。前者 125 個交易日賺 7.06 %，同期 S&P 500 基金 SPY 漲 12.68 %。檢討報告比機器人本身有用。
 
 ---
 
-*幾乎全部自託管於一台單板電腦 — 有一台 $35 的機器能跑，幹嘛付雲端的錢。*
+台灣人，在德國待過一年，現在住荷蘭。用中文或英文找我都可以，德文只會一點。

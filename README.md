@@ -1,110 +1,69 @@
 **English** · [繁體中文](README.zh-TW.md)
 
-# Yu-I Juan — I find out why things break, then I write it down
+# Yu-I Juan
 
-Year 2 Electrical Engineering at [Hanze University of Applied Sciences](https://www.hanze.nl/), Groningen 🇳🇱.
-Taiwanese. I build embedded hardware and small self-hosted systems, and the part I like most is
-the fault that does not make sense yet.
+I build small electronics, run my own servers, and spend a lot of time finding out why something that "works" doesn't.
+I study electrical engineering at [Hanze](https://www.hanze.nl/) in Groningen. Most of what is here started as an itch at home:
+a plant that needed water, a fan with a locked radio, a laptop chip that sat idle.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/smart-pet-door"><img src="img/pet-door.jpg" alt="A dog looks through the opened double-leaf pet door"></a><br><b>Pet door</b> that seals, opens by motor, and was demonstrated with a real dog</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ReactionTimeDuel"><img src="img/reaction-duel.jpg" alt="Aluminium suitcase with five LED rings, a round-start screen and four wired hand sticks"></a><br><b>Reaction game</b> in a suitcase, four players, picked for the Hanze Open Day</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="Basil in a bucket under four ring lights, with the controller board on the left"></a><br><b>Basil</b> that decides when it gets watered</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="Orange LED controller board with an ESP32-C3 module and screw terminals"></a><br><b>LED controller</b>, a shared PCB design. I added the USB-C input that burned chips; the README explains why</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ili9341-dead-quarter"><img src="img/dead-quarter.jpg" alt="Display whose right quarter shows stale colour bars while the self-test text says OK"></a><br><b>Display</b> with a dead quarter that passes every self-test</td>
+<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/PCDeskCYD"><img src="img/desk-panel.jpg" alt="Hand-held touch panel with buttons for the study lights and air conditioning"></a><br><b>Desk panel</b> for the lights and air conditioning</td>
+</tr>
+</table>
+
+## Good stories first
+
+- **The Pi that crashed when I bumped the desk.** The logs were empty because they lived on the disk that dropped out. It now recovers by itself in 22 seconds, after I was wrong about it twice. → [rpi4-usb-ssd-resilience](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
+- **The board that answered ping while it kept crashing.** Ping is answered below my code, so it proved nothing. I found the trigger. The mechanism is still open. → [basil-growbox](https://github.com/Hydr0neFN/basil-growbox)
+- **The screen that says PASS with a quarter of it dead.** The test only reads back what it just drew. → [ili9341-dead-quarter](https://github.com/Hydr0neFN/ili9341-dead-quarter)
+- **Does a static IP lower your ping?** I measured both account types on one line at the same time. The median is the same. The spikes are not. → [hinet-dual-path-probe](https://github.com/Hydr0neFN/hinet-dual-path-probe) (in Chinese, with an English version)
+
+## Local AI on hardware I own
+
+![Speed of llama.cpp on one RX 9070 XT, from the stock release to my build: 130 to 205 tokens per second for one request](https://raw.githubusercontent.com/Hydr0neFN/rx9070xt-llm-speed/main/docs/img/speed-ladder.png)
+
+- [rx9070xt-llm-speed](https://github.com/Hydr0neFN/rx9070xt-llm-speed): how far one gaming GPU goes with a 35B model. 130 → 205 tok/s for a single request; four at once gain nothing, and the README shows that too.
+- [xdnakit](https://github.com/Hydr0neFN/xdnakit): puts the idle NPU in a Ryzen laptop to work. The Whisper-large encoder drops from about 13 to 0.17 CPU-seconds per 30 s of audio.
+- [vk-amd-kit](https://github.com/Hydr0neFN/vk-amd-kit): four Vulkan patches for llama.cpp on recent Radeon cards. Together +2 %. Small, but every one of the six test rounds was faster.
+- [colab-llmpoc-public](https://github.com/Hydr0neFN/colab-llmpoc-public): the benchmark scripts for the same model on a rented Colab GPU.
+
+## Things on my desk and walls
 
 | | |
 |---|---|
-| **Looking for** | An internship in test, verification or measurement, July 2027 – January 2028, in the Netherlands or Taiwan |
-| **Good at** | Fault isolation on real hardware, embedded firmware (ESP32 / ESP8266), KiCad boards from schematic to bring-up, Linux on single-board computers |
-| **Certificates** | **VOL-VCA** (Dutch supervisor-level safety) · APCS · IELTS 7.0 / C1 |
-| **Languages** | Mandarin (native) · English (C1) · German (A2) |
-| **Path** | 🇹🇼 Taiwan → 🇩🇪 exchange year in Germany '21–'22 → 🇳🇱 Netherlands |
+| [room-presence](https://github.com/Hydr0neFN/room-presence) | Which part of the room am I in? WiFi signal changes and phone Bluetooth, fused in Home Assistant |
+| [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD) | The Dutch sibling of the desk panel above: ESP32 touchscreen, LVGL, Home Assistant |
+| [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt) | Puts a Xiaomi monitor light bar in Home Assistant. A fork, with air sensors and reliability fixes added |
+| [powermon](https://github.com/Hydr0neFN/powermon) | Counts the blinks of an electricity meter and turns them into watts |
+| [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen) | A desk lamp that knows the CO₂ level, and a kitchen light with a presence radar |
+| [Duco](https://github.com/Hydr0neFN/Duco) | Trying to talk to a ventilation unit over 868 MHz. I got as far as recording the traffic; the notes say where it stopped |
+| [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest) | Two cameras that should aim a spotlight (too fragile, shelved), and the bench tests for the reaction game |
 
-## How I work
+## Small tools
 
-```
- symptom ──> measure ──> kill a hypothesis ──> root cause ──> write-up
-                 ^               |                               |
-                 └── next one ───┘              open items stay marked open
-```
-
-Every repo below follows this loop. When I was wrong, the write-up says where.
-
-## Start here: four fault investigations
-
-| Repo | Symptom | What the measurement showed | Result |
-|---|---|---|---|
-| [rpi4-usb-ssd-resilience](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience) | A Pi 4 crashed when the desk was bumped. The logs were empty. | The journal lived on the disk that dropped, so the evidence died with it. Four separate faults, one obvious. | Automatic recovery in 22 seconds. The proof run found three more bugs. |
-| [basil-growbox](https://github.com/Hydr0neFN/basil-growbox) | An ESP8266 reset several times an hour while ping answered in 1–2 ms. | Ping is answered below the sketch, so "it responds" proved nothing. Three explanations failed, one of them at 3.29 V measured on the 3V3 rail. | Trigger found: 0 crashes in 23 hours, 3 in 3 minutes with a second API client. The mechanism is still open, and the README says so. |
-| [ili9341-dead-quarter](https://github.com/Hydr0neFN/ili9341-dead-quarter) | A quarter of a 2.8" display never updates. Every on-screen self-test says **PASS**. | The test reads back the region that it drew. Two builds from one source file on one board isolate the build configuration. | One build is broken, one is correct, same source. |
-| [hinet-dual-path-probe](https://github.com/Hydr0neFN/hinet-dual-path-probe) | Does a static IP lower game ping? | Two ISP account types on one line, measured at the same time on the UDP path a Source 2 game uses. | Median ping is identical. The tail is not: 1 sample in 6 above 60 ms on the dynamic account, 1 in 868 on the fixed one. Data updates hourly. |
-
-## Hardware and firmware
-
-| Project | What it is | My part |
-|---|---|---|
-| [smart-pet-door](https://github.com/Hydr0neFN/smart-pet-door) | ThermaPaw: a sealed, motor-driven pet door that cuts HVAC loss. ESP32-C6, TMC2130 stepper, LD2410 radar, ToF. | Year 1 capstone, team lead. Demonstrated live with a real dog. |
-| [LightController](https://github.com/Hydr0neFN/LightController) | USB-C PD LED controller PCB V2. CH224K PD sink, AP63205 buck, ESP32-C3. | Schematic, layout, fabrication and bring-up in KiCad. |
-| [ReactionTimeDuel](https://github.com/Hydr0neFN/ReactionTimeDuel) | Four-player reaction game over ESP-NOW with wireless joysticks. | Selected for the Hanze Open Day. |
-| [wholeTest](https://github.com/Hydr0neFN/wholeTest) | Hardware integration tests for ReactionTimeDuel: display, host MCU and joystick links, before the full build. | Each part is validated alone first. |
-| [Duco](https://github.com/Hydr0neFN/Duco) | 868 MHz reverse engineering of a ventilation unit with ESP8266 + CC1101. | Captured the traffic, stopped at rotating keys in the join handshake. Shelved. The negative result is the useful part. |
-| [CAMtest](https://github.com/Hydr0neFN/CAMtest) | Two ESP32-CAMs for stereo vision that aims a spotlight. | Shelved: too fragile in real conditions. |
-| [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt) | ESP32 / ESP32-C3 bridge from a Xiaomi monitor light bar to Home Assistant. | Fork: added BME280 + SCD41 sensors, a PlatformIO build, OTA, and reliability fixes from weeks of use. |
-
-## Home and desk
-
-Home Assistant and UniFi on two sites in two countries, self-hosted with Docker on single-board computers.
-
-| Project | What it is |
+| | |
 |---|---|
-| [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD) · [PCDeskCYD](https://github.com/Hydr0neFN/PCDeskCYD) | ESP32 touchscreen dashboards for Home Assistant, LVGL 9 + PlatformIO |
-| [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen) | CO₂ desk lamp (SCD41, BME280) and an LD2410B presence radar, linked over ESP-NOW, in HomeKit |
-| [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) | Native replacement for the JONSBO PC Monitor app; drives USB HID case panels with less CPU and memory |
-| [mousecal](https://github.com/Hydr0neFN/mousecal) | Measure and correct the rotation angle of a mouse sensor, in the browser |
-| [id4-tray](https://github.com/Hydr0neFN/id4-tray) | Windows tray app for the Audient iD4 MKII: sample rate and ASIO buffer size |
-| [tourplan](https://github.com/Hydr0neFN/tourplan) · [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app) | Self-hosted trip tools: a date picker for the least technical relative, and a phone-first trip timeline |
-| [denba-app](https://github.com/Hydr0neFN/denba-app) | iPad-first PWA for inventory, sales, trials and P&L |
-| [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator) | Real-time YouTube subtitle translator (DeepL + Google) |
-| [room-presence](https://github.com/Hydr0neFN/room-presence) | Which zone of the room a person is in, from WiFi CSI and BLE phone RSSI on ESP32 anchors, fused in Home Assistant. Measurements and open limits included |
-| [powermon](https://github.com/Hydr0neFN/powermon) | ESP8266 firmware that counts electricity-meter pulses with a photodiode and publishes watts and kWh over MQTT |
-| [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance) | mpv setup for Windows that picks, per video, the best picture the GPU can sustain: shaders and frame interpolation |
+| [mousecal](https://github.com/Hydr0neFN/mousecal) | Is your mouse sensor mounted crooked? This measures the angle in the browser |
+| [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray) | Lightweight Windows replacements: one for the JONSBO case-screen app, one tray app for the Audient iD4 |
+| [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance) | mpv setup that picks the best picture your GPU can keep up with, per video |
+| [tourplan](https://github.com/Hydr0neFN/tourplan) · [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app) | Group trips: pick a date that suits everybody, then follow the day on your phone |
+| [denba-app](https://github.com/Hydr0neFN/denba-app) | Stock, sales and trials on an iPad, for a small business |
+| [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator) | Second subtitle line on YouTube, translated live |
 
-## AI tooling, with checks
+## Letting language models check each other
 
-I use language models as debaters, executors and reviewers, with a check between each step.
-The harness around the model is the interesting part.
-
-| Project | What it does |
-|---|---|
-| [claude-bridges](https://github.com/Hydr0neFN/claude-bridges) | MCP bridges that let one agent consult other models for structured, role-based review |
-| [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench) | LLM benchmark where answer keys are data, timeouts count as failures, and the limits are written down |
-| [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web) | Browser UI for a self-hosted memory store: no build step, ETag conflict diffs, git history |
-| [trader](https://github.com/Hydr0neFN/trader) · retired 2026-10-10 | Paper-trading bot: a multi-model pipeline behind hard-coded Python safety rails. +7.06% against SPY +12.68% over 6 months, alpha t=0.35. Retired, with the write-up in the repo. |
-| [DOWTrade](https://github.com/Hydr0neFN/DOWTrade) | The same idea on futures, measured against a deterministic control arm. Stopped; final numbers below. |
-
-## Tools I use
-
-**Embedded** · `ESP32` `ESP8266` `Arduino` `PlatformIO` `ESPHome` `KiCad` `LVGL` `RF 868MHz` `ESP-NOW` `MQTT`
-**Software** · `C/C++` `Python` `JavaScript` `C#` `Flask` `FastAPI` `Docker` `HomeKit`
-**Design and infrastructure** · `Fusion 360` `3D Printing` `Home Assistant` `UniFi` `Cloudflare` `Raspberry Pi`
-
-## 📊 Appendix — final numbers
-
-Both trading bots, [trader](https://github.com/Hydr0neFN/trader) and
-[DOWTrade](https://github.com/Hydr0neFN/DOWTrade), are stopped. The block below is the last snapshot, from 2026-11-18 17:15 ET.
-The Pi cron job that refreshed it is off, so these numbers do not change.
-
-> **Final snapshot** · 2026-11-18 17:15 ET · *last run of the RPi cron job*
->
-> | | Trader (Alpaca Paper)<br>Retired 2026-10-10 — final | DOWTrade (MYM Sim)<br>Stopped — final |
-> |---|---|---|
-> | Equity | $107,064.60 | $1,001,027.46 |
-> | Return | +7.06% (SPY +12.68%) | +4.11% |
-> | Net P&L | — | $+1,027.46 |
-> | Positions | 24 (frozen, not liquidated) | SHORT 3 |
-> | Day P&L | — | — |
-> | Total Trades | — | 142 |
->
-> DOWTrade returns are quoted against $25,000 of risk capital, not the sim account's $1M broker fallback — the strategy risks $250 a trade, so a percentage of a million is meaningless.
-> Control arm: identical 15m bars, identical 2xATR stop and sizing, with the LLM ensemble replaced by a plain EMA(9/21) cross -> **$-3,759.65 over 275 trades** (26.2% win rate, -0.035R avg). Re-pricing the LLM version under the **same cost model** (one tick of adverse slippage per fill plus commission) gives **$-1,264.18 over 148 round trips**. The Net P&L row above is as-booked and predates that cost model, which applies to positions opened from 2026-09-09.
-> Neither sample is remotely large enough to be significant. This is a direction, not a result.
-
-![Equity Curve](equity_chart.svg)
+- [claude-bridges](https://github.com/Hydr0neFN/claude-bridges): lets one coding agent ask other models for a second opinion. [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web) is the browser side of the notes they share.
+- [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench): a benchmark whose answer keys come from solvers, so no model grades itself.
+- [trader](https://github.com/Hydr0neFN/trader) and [DOWTrade](https://github.com/Hydr0neFN/DOWTrade): two paper-trading bots, both stopped. The first made +7.06 % in 125 trading days while the S&P 500 fund SPY made +12.68 %. The write-ups are more useful than the bots were.
 
 ---
 
-*Nearly all of it self-hosted on a single-board computer — because why pay for cloud when a $35 machine will do.*
+From Taiwan, by way of a year in Germany, now in the Netherlands. Write to me in Chinese or English; my German is basic.
