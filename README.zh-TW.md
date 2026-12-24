@@ -71,7 +71,8 @@
 - [powermon](https://github.com/Hydr0neFN/powermon)：數電表閃了幾下，換算成瓦數
 - [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen)：會量 CO₂ 濃度的檯燈，和知道有沒有人在的廚房燈
 - [kicad-intent-mcp](https://github.com/Hydr0neFN/kicad-intent-mcp)：讓 AI 畫出人看得懂的電路圖，再接著排電路板。改自 copper-kicad-mcp
-- [Duco](https://github.com/Hydr0neFN/Duco)：想用無線電控制通風機，最後沒連上，卡在哪裡寫在筆記裡
+- [Duco](https://github.com/Hydr0neFN/Duco)：本來想用無線方式控制通風機，但一直連不上，後來才發現它自己的面板就能固定風量
+- [dst210-companion](https://github.com/Hydr0neFN/dst210-companion-public)：我的手持電表兼示波器有次搭飛機時螢幕壞了，現在改用一片便宜的觸控螢幕來顯示和操作
 - [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest)：先擱著的雙鏡頭實驗，以及反應遊戲的硬體測試
 
 </details>
@@ -84,6 +85,7 @@
 - [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app)：揪團出遊當天，用手機看行程走到哪
 - [denba-app](https://github.com/Hydr0neFN/denba-app)：給小公司在 iPad 上管庫存、銷售和試用
 - [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator)：在 YouTube 上多一行即時翻譯字幕
+- [webvr-stream](https://github.com/Hydr0neFN/webvr-stream-public)：把電腦上的 VR 遊戲串流到 iPhone，裝進 Cardboard 紙盒眼鏡就能玩，手機不用裝任何東西
 - [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance)：影片播放器設定，自動挑顯示卡跑得動的最好畫質
 - [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray)：兩個輕量的 Windows 程式，一個管 JONSBO 機殼螢幕，一個管 Audient iD4 錄音介面
 
@@ -97,6 +99,9 @@
 - [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench)：考 AI 模型的題庫，用程式對答案計分，不讓模型自己改自己的考卷
 - [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web)：用瀏覽器看我的 AI agent 共用的筆記
 - [claude-flightdeck](https://github.com/Hydr0neFN/claude-flightdeck)：scasella 做的 AI agent 即時儀表板，我改成自己要的版本
+- [agent-mesh](https://github.com/Hydr0neFN/agent-mesh-public)：讓不同電腦上的 AI agent 互傳訊息，需要我拿主意的事，就推播到手機問我
+- [fmap](https://github.com/Hydr0neFN/fmap)：先給 AI agent 看檔案的大綱，需要哪一段再讀哪一段
+- [deckkit](https://github.com/Hydr0neFN/deckkit-public)：讓 AI 用固定的指令改 PowerPoint，再照規則檢查排版
 - [DOWTrade](https://github.com/Hydr0neFN/DOWTrade)：另一個交易機器人，也停了
 
 </details>
