@@ -13,7 +13,7 @@ When something breaks, I find out why and write it down.
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="Basil in a bucket under four ring lights, with the controller board on the left"></a><br><b>Basil that gets watered when it is dry.</b> A sensor checks the soil, and a small pump floods the tray from below. The lights switch on and off by themselves, to control its growth and balance photosynthesis with respiration (its breathing).</td>
-<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="Orange LED controller board with an ESP32-C3 module and screw terminals"></a><br><b>A circuit board for LED strips.</b> Andrei drew the first version, I extended it. The chips that negotiate USB-C power kept burning out. I blamed the firmware. Andrei found the real cause: the 1 kΩ resistor feeding them took about 0.28 W at 20 V, more than it could handle.</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="Orange LED controller board with an ESP32-C3 module and screw terminals"></a><br><b>A circuit board for LED strips.</b> Andrei drew the first version, I extended it. The chips that negotiate USB-C power kept burning out. I first suspected the firmware. Andrei then traced it to the real cause: the 1 kΩ resistor feeding them took about 0.28 W at 20 V, more than it could handle.</td>
 </tr>
 </table>
 
@@ -21,27 +21,26 @@ When something breaks, I find out why and write it down.
 
 **Try one in your browser:** [Is your mouse sensor crooked?](https://mousecal.hydr0negnetwork.de) · [Will your TV fall over in an earthquake?](https://hydr0nefn.github.io/tv-tip-sim/) (in Chinese: press the red button)
 
-## Three bugs that fooled me
+## Three faults, and how I tracked them down
 
 ### The broken screen that passed its test
 
 <img src="img/dead-quarter.jpg" width="400" alt="Small screen with stale green and blue on the right quarter, while its test text says OK">
 
 The right quarter of this screen is stuck on an old picture. The test text on it still says OK.
-The chip inside was not the one the seller advertised, so my program was talking to it with the wrong driver.
+The chip inside was not the one the seller advertised, so the driver picked for that label did not match it.
 The test used that same driver, so it could not see the problem. With a different driver the whole screen worked.
 The lesson: a test that relies on the part it is testing will share its mistakes. I now verify a display by what the panel actually shows, not by what the program reports.
 
 [See the fault and the fix →](https://github.com/Hydr0neFN/ili9341-dead-quarter)
 
-### The repair script that kept a disk offline
+### The disk that kept disappearing
 
-A tiny computer on my desk, a Raspberry Pi, crashed whenever the desk got bumped. Its external disk had lost contact, and the logs that could explain the crash were on that disk.
-So I moved the system to a memory card and wrote a script that reconnects the disk. In a test, that took 22 seconds.
-Weeks later the disk dropped out for three seconds, and my script kept it offline for five hours. It was looking for the disk under its old name, and reset the USB connection every minute to try again.
-Now it finds the disk by its ID and waits longer between tries.
+A tiny computer on my desk, a Raspberry Pi, crashed whenever the desk got bumped. Its external disk was losing contact, and the logs that could explain it were on that same disk. So I first moved the system to a memory card: now a dropout could not crash it or take the evidence away.
+Next question: was the disk losing power, or only its data connection? A disk counts its own power cuts. Over ten dropouts that count did not move, so it was the data connection. I changed the USB port and fixed everything in place, and the constant dropouts stopped.
+Weeks later, one three-second dropout kept the disk offline for five hours. I traced that to a name: the disk had come back under a new one, while my automatic repair still looked for the old one. It now finds the disk by its ID and waits longer between tries.
 
-[Read what I got wrong →](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
+[Follow the diagnosis →](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
 
 ### The plant controller that said it was fine
 
