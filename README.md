@@ -71,7 +71,8 @@ Now only one program may connect. Why the second one crashes it, I still don't k
 - [powermon](https://github.com/Hydr0neFN/powermon): counts the blinks of an electricity meter and turns them into watts
 - [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen): a desk lamp that knows the CO₂ level, and a kitchen light that notices people
 - [kicad-intent-mcp](https://github.com/Hydr0neFN/kicad-intent-mcp): lets an AI draw circuit diagrams people can read, and lay out the board. Based on copper-kicad-mcp
-- [Duco](https://github.com/Hydr0neFN/Duco): an attempt to control a ventilation unit by radio. It never connected; the notes say where it stopped
+- [Duco](https://github.com/Hydr0neFN/Duco): an attempt to control a ventilation unit by radio. It never connected, and then I found out that the unit's own panel can already hold a fan level
+- [dst210-companion](https://github.com/Hydr0neFN/dst210-companion-public): the screen of my handheld multimeter and scope broke on a flight, so a cheap touch screen now does its job
 - [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest): a two-camera experiment I shelved, and the hardware tests for the reaction game
 
 </details>
@@ -84,6 +85,7 @@ Now only one program may connect. Why the second one crashes it, I still don't k
 - [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app): follow the day of a group trip on your phone
 - [denba-app](https://github.com/Hydr0neFN/denba-app): stock, sales and trials on an iPad, for a small business
 - [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator): a second subtitle line on YouTube, translated live
+- [webvr-stream](https://github.com/Hydr0neFN/webvr-stream-public): plays PC VR games on an iPhone in a cardboard viewer, with nothing to install on the phone
 - [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance): a video player setup that picks the best picture your graphics card can keep up with
 - [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray): lightweight Windows apps for the JONSBO case screen and the Audient iD4 audio interface
 
@@ -97,6 +99,9 @@ Now only one program may connect. Why the second one crashes it, I still don't k
 - [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench): a test for AI models that is scored by code, so no model grades itself
 - [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web): a browser view of the notes my AI agents share
 - [claude-flightdeck](https://github.com/Hydr0neFN/claude-flightdeck): my version of scasella's live dashboard for AI coding agents
+- [agent-mesh](https://github.com/Hydr0neFN/agent-mesh-public): lets AI coding agents on different computers message each other, and sends their questions to my phone
+- [fmap](https://github.com/Hydr0neFN/fmap): shows an AI agent the outline of a file first, so it reads only the part it needs
+- [deckkit](https://github.com/Hydr0neFN/deckkit-public): lets an AI edit PowerPoint slides with fixed commands, and checks the layout by rule
 - [DOWTrade](https://github.com/Hydr0neFN/DOWTrade): a second trading bot, also stopped
 
 </details>
