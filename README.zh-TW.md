@@ -12,7 +12,7 @@
 <td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/ReactionTimeDuel"><img src="img/reaction-duel.jpg" alt="鋁製手提箱，裡面有五個 LED 燈環、螢幕和四支有線握把"></a><br><b>裝在手提箱裡的反應遊戲。</b>最多四個人玩，燈一變黃，手最快的贏。入選 Hanze Open Day 展出。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="四盞環形燈照著水桶裡的羅勒，左邊是控制板"></a><br><b>土乾了就有水喝的羅勒。</b>感測器量土壤濕度，太乾就用小幫浦從盆底淹水。</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="四盞環形燈照著水桶裡的羅勒，左邊是控制板"></a><br><b>土乾了就有水喝的羅勒。</b>感測器量土壤濕度，太乾就啟動小幫浦，從盆底給水。燈也會自動開關，讓它分得清白天和晚上。</td>
 <td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="橘色的 LED 控制板，上面有 ESP32-C3 模組和螺絲端子"></a><br><b>控制 LED 燈條的電路板。</b>第一版是 Andrei 畫的，我接著擴充。負責協商 USB-C 供電的晶片一直燒掉，我原本以為是韌體的問題。後來 Andrei 找到真正的原因：供電給它的 1 kΩ 電阻在 20 V 時要承受約 0.28 W，超過額定功率。</td>
 </tr>
 </table>
