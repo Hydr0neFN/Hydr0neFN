@@ -1,69 +1,106 @@
 [English](README.md) · **繁體中文**
 
-# Yu-I Juan
+# 嗨，我是 Yu-I
 
-我做些小電子作品、自己架伺服器，也花很多時間搞懂那些「看起來正常、其實有問題」的東西。
-目前在荷蘭 Groningen 的 [Hanze](https://www.hanze.nl/) 念電機。這裡大多數專案都是從家裡的小事開始的：
-盆栽沒人澆水、通風機的無線訊號鎖住了、筆電裡有顆晶片一直閒著。
+我是台灣人，在荷蘭 Groningen 的 [Hanze](https://www.hanze.nl/) 念電機。
+我會畫電路板、寫韌體，也自己管台灣和荷蘭兩個家的智慧家庭系統。
+東西壞了，我就把原因找出來，再寫成紀錄。
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/smart-pet-door"><img src="img/pet-door.jpg" alt="一隻狗從打開的雙扇寵物門往外看"></a><br><b>寵物門</b>：有氣密、馬達開關，展示時真的請了狗來走</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ReactionTimeDuel"><img src="img/reaction-duel.jpg" alt="鋁製手提箱，裡面有五個 LED 燈環、螢幕和四支有線握把"></a><br><b>反應速度對戰</b>：整台裝在手提箱裡，四人同玩，入選 Hanze Open Day 展出</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="四盞環形燈照著水桶裡的羅勒，左邊是控制板"></a><br><b>羅勒</b>：什麼時候澆水由它自己決定</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/smart-pet-door"><img src="img/pet-door.jpg" alt="一隻狗從打開的雙扇寵物門往外看"></a><br><b>不漏風的寵物門。</b>雷達看到寵物走近，馬達就開門；其他時候關得緊緊的，暖氣不會跑掉。這是大一的小組專題，我當組長，展示時還真的請狗狗來走給大家看。</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/ReactionTimeDuel"><img src="img/reaction-duel.jpg" alt="鋁製手提箱，裡面有五個 LED 燈環、螢幕和四支有線握把"></a><br><b>裝在手提箱裡的反應遊戲。</b>最多四個人玩，燈一變黃，手最快的贏。入選 Hanze Open Day 展出。</td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="橘色的 LED 控制板，上面有 ESP32-C3 模組和螺絲端子"></a><br><b>LED 控制器</b>：和別人合作畫的 PCB。我加的 USB-C 輸入燒過好幾顆晶片，原因寫在 README</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ili9341-dead-quarter"><img src="img/dead-quarter.jpg" alt="螢幕右邊四分之一殘留舊色塊，自我測試的文字卻顯示 OK"></a><br><b>螢幕</b>：四分之一壞掉，自我測試卻全過</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/PCDeskCYD"><img src="img/desk-panel.jpg" alt="拿在手上的觸控面板，按鈕可以控制書房的燈和冷氣"></a><br><b>桌上面板</b>：開關電燈和冷氣</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="四盞環形燈照著水桶裡的羅勒，左邊是控制板"></a><br><b>土乾了就有水喝的羅勒。</b>感測器量土壤濕度，太乾就用小幫浦從盆底淹水。</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="橘色的 LED 控制板，上面有 ESP32-C3 模組和螺絲端子"></a><br><b>控制 LED 燈條的電路板。</b>第一版是 Andrei 畫的，我接著擴充。負責協商 USB-C 供電的晶片一直燒掉，我原本以為是韌體的問題。後來 Andrei 找到真正的原因：供電給它的 1 kΩ 電阻在 20 V 時要承受約 0.28 W，超過額定功率。</td>
 </tr>
 </table>
 
-## 先看故事
+**現在在做：** 會自己保持平衡的兩輪小車 [analogue-pid-segway](https://github.com/ihoneypot/analogue-pid-segway)，是 Hanze 這一期的專題，又和 Andrei 同一組。
 
-- **桌子一撞就當機的 Pi。** log 是空的，因為 log 就存在斷線的那顆硬碟上。我猜錯兩次才修好，現在 22 秒就能自己恢復。→ [rpi4-usb-ssd-resilience](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
-- **一直當機、ping 卻都有回的板子。** 回 ping 的是更底層的網路堆疊，輪不到我的程式，所以 ping 得到也不能證明什麼。觸發條件找到了，背後的機制還沒查清楚。→ [basil-growbox](https://github.com/Hydr0neFN/basil-growbox)
-- **壞了四分之一還說 PASS 的螢幕。** 測試只會讀回自己剛畫的地方。→ [ili9341-dead-quarter](https://github.com/Hydr0neFN/ili9341-dead-quarter)
-- **固定 IP 真的能降 ping 嗎？** 我在同一條線路上同時量兩種帳號。中位數一樣，差在突然飆高的次數。→ [hinet-dual-path-probe](https://github.com/Hydr0neFN/hinet-dual-path-probe)
+**打開瀏覽器就能玩：**[你的滑鼠感測器有沒有裝歪？](https://mousecal.hydr0negnetwork.de) · [地震來了，你家電視會不會倒？](https://hydr0nefn.github.io/tv-tip-sim/)
 
-## 在自己的硬體上跑 AI
+## 騙過我的三個 bug
 
-![llama.cpp 在一張 RX 9070 XT 上的速度，從官方版到我的版本：單一請求從每秒 130 tokens 提高到 205](https://raw.githubusercontent.com/Hydr0neFN/rx9070xt-llm-speed/main/docs/img/speed-ladder.png)
+### 畫面卡住一塊，測試卻說 OK 的螢幕
 
-- [rx9070xt-llm-speed](https://github.com/Hydr0neFN/rx9070xt-llm-speed)：一張電競顯示卡跑 35B 模型能跑多快。單一請求從 130 提高到 205 tok/s；四個請求同時跑就沒有變快，README 也照實寫。
-- [xdnakit](https://github.com/Hydr0neFN/xdnakit)：讓 Ryzen 筆電裡閒著的 NPU 有事做。Whisper-large encoder 每處理 30 秒音訊，CPU 時間從大約 13 秒降到 0.17 秒。
-- [vk-amd-kit](https://github.com/Hydr0neFN/vk-amd-kit)：給新一代 Radeon 用的四個 llama.cpp Vulkan patch。加起來快 2 %，不多，但交錯測了六輪，每輪都比較快。
-- [colab-llmpoc-public](https://github.com/Hydr0neFN/colab-llmpoc-public)：同一個模型在租來的 Colab GPU 上跑的測試腳本。
+<img src="img/dead-quarter.jpg" width="400" alt="小螢幕右邊四分之一殘留綠色和藍色的舊畫面，測試文字卻顯示 OK">
 
-## 桌上和牆上的東西
+這塊螢幕右邊四分之一一直卡在舊畫面，上面的測試文字卻還是寫 OK。
+原來裡面的晶片跟賣家標示的不一樣，我的程式一直用錯的驅動程式在跟它溝通。
+測試用的也是同一個驅動程式，當然看不出問題。換一個驅動程式，整個螢幕就正常了。
+現在我會把整個螢幕塗成同一個顏色，直接用眼睛檢查。
 
-| | |
-|---|---|
-| [room-presence](https://github.com/Hydr0neFN/room-presence) | 我現在在房間的哪一區？用 WiFi 訊號變化加上手機藍牙，在 Home Assistant 裡判斷 |
-| [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD) | 上面那塊桌上面板的荷蘭版：ESP32 觸控螢幕、LVGL、Home Assistant |
-| [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt) | 把小米螢幕掛燈接進 Home Assistant。這是 fork，我加了空氣感測器，也修了穩定性問題 |
-| [powermon](https://github.com/Hydr0neFN/powermon) | 數電表閃了幾下，換算成瓦數 |
-| [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen) | 會量 CO₂ 濃度的檯燈，和裝了人體雷達的廚房燈 |
-| [Duco](https://github.com/Hydr0neFN/Duco) | 想用 868 MHz 跟通風機溝通。訊號錄到了，卡在哪裡也寫在筆記裡 |
-| [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest) | 用兩顆鏡頭瞄準聚光燈（太不穩定，先擱著），以及反應遊戲組裝前的硬體測試 |
+[看問題和解法 →](https://github.com/Hydr0neFN/ili9341-dead-quarter)
 
-## 小工具
+### 越救越糟的修復程式
 
-| | |
-|---|---|
-| [mousecal](https://github.com/Hydr0neFN/mousecal) | 滑鼠感測器有沒有裝歪？打開瀏覽器就能量出歪幾度 |
-| [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray) | 兩個輕量的 Windows 程式：一個取代 JONSBO 機殼螢幕的原廠軟體，一個是 Audient iD4 的系統匣工具 |
-| [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance) | mpv 設定：每部影片都挑顯示卡跑得動的最好畫質 |
-| [tourplan](https://github.com/Hydr0neFN/tourplan) · [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app) | 揪團出遊：先挑大家都有空的日子，當天再用手機看行程 |
-| [denba-app](https://github.com/Hydr0neFN/denba-app) | 給小公司在 iPad 上管庫存、銷售和試用 |
-| [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator) | 在 YouTube 上多一行即時翻譯字幕 |
+我桌上有一台 Raspberry Pi（很小的電腦），只要撞到桌子，它就當機。原來是外接硬碟斷線了，而能查原因的紀錄，偏偏就存在那顆硬碟裡。
+我改把系統裝在記憶卡上，又寫了一支程式，硬碟一斷線就自動接回來。測試時，22 秒就恢復了。
+幾個星期後，硬碟只斷了三秒，我的程式卻害它停擺五個小時：它一直用舊的名稱找硬碟，找不到就把 USB 連線重置一次，每分鐘都來一遍。
+現在它改用硬碟的 ID 來找，失敗了也會等久一點再試。
 
-## 讓語言模型互相檢查
+[看我錯在哪裡 →](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
 
-- [claude-bridges](https://github.com/Hydr0neFN/claude-bridges)：讓寫程式的 agent 去問其他模型的意見。[claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web) 是它們共用筆記的瀏覽器介面。
-- [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench)：標準答案由 solver 算出來的測驗，不讓模型自己改自己的考卷。
-- [trader](https://github.com/Hydr0neFN/trader) 和 [DOWTrade](https://github.com/Hydr0neFN/DOWTrade)：兩個模擬交易機器人，都停了。前者 125 個交易日賺 7.06 %，同期 S&P 500 基金 SPY 漲 12.68 %。檢討報告比機器人本身有用。
+### 一直重開機，卻說自己沒事的澆水晶片
+
+幫羅勒澆水的晶片一直自己重開機，可是每次 ping 它（從網路上問一聲「你在嗎？」），它都有回。
+後來才知道，回應 ping 的是晶片內建的網路功能，不是我寫的程式，所以有回也不代表程式沒問題。
+只連一個程式的時候，它連續跑了 23 小時都沒當。我再接上第二個，三分鐘就當了三次。
+所以現在只准一個程式連線。至於為什麼多一個就會當，我到現在還不知道。
+
+[看完整的追查過程 →](https://github.com/Hydr0neFN/basil-growbox)
+
+## 我做東西的習慣
+
+- **先量再說。** 網路改用固定 IP，打電動會比較順嗎？我讓固定 IP 和一般的浮動 IP 同時連線，量了快一個月，共 106,748 筆。遊戲延遲的中位數都是 33 ms；但連到 Cloudflare 時，固定 IP 有 99 % 的時間不超過 4 ms，[浮動 IP 要放寬到 193 ms](https://github.com/Hydr0neFN/hinet-dual-path-probe)。
+- **看別人怎麼用。** [tourplan](https://github.com/Hydr0neFN/tourplan) 幫一家人挑出遊的日子。我看到長輩試用時會迷路，就把月曆改得更簡單。
+- **失敗也公開。** 我的[交易機器人](https://github.com/Hydr0neFN/trader)用假錢賺了 7.06 %，同一段時間什麼都不做、只抱著美股大盤，會賺 12.68 %。機器人已經退休，檢討報告還留著。
+- **多問幾個意見。** 我會用 AI agent 寫程式，所以做了[一個工具](https://github.com/Hydr0neFN/claude-bridges)，讓它們可以請別的 AI 模型幫忙檢查。
+- **手邊的東西先用到極限。** 用[一張電競顯示卡](https://github.com/Hydr0neFN/rx9070xt-llm-speed)跑 AI 模型寫程式，速度從每秒 130 個 token 提升到 205 個，但四個請求同時跑就沒有變快。[筆電裡閒著的 AI 晶片](https://github.com/Hydr0neFN/xdnakit)我也拿來做語音辨識，處理 30 秒的聲音，最吃力的那一步，CPU 原本要忙大約 13 秒，現在只要 0.17 秒。
+
+## 其他專案
+
+<details>
+<summary><b>居家和電子</b></summary>
+
+- [PCDeskCYD](https://github.com/Hydr0neFN/PCDeskCYD) · [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD)：觸控面板，一個控制台灣家裡的燈和冷氣，一個放在荷蘭的書桌上
+- [room-presence](https://github.com/Hydr0neFN/room-presence)：用 WiFi 和手機藍牙訊號，判斷我在房間的哪一區
+- [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt)：把小米螢幕掛燈接進 Home Assistant。改自 ebinf 的專案，我加了空氣感測器，也修了穩定性問題
+- [powermon](https://github.com/Hydr0neFN/powermon)：數電表閃了幾下，換算成瓦數
+- [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen)：會量 CO₂ 濃度的檯燈，和知道有沒有人在的廚房燈
+- [kicad-intent-mcp](https://github.com/Hydr0neFN/kicad-intent-mcp)：讓 AI 畫出人看得懂的電路圖，再接著排電路板。改自 copper-kicad-mcp
+- [Duco](https://github.com/Hydr0neFN/Duco)：想用無線電控制通風機，最後沒連上，卡在哪裡寫在筆記裡
+- [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest)：先擱著的雙鏡頭實驗，以及反應遊戲的硬體測試
+
+</details>
+
+<details>
+<summary><b>App 和小工具</b></summary>
+
+- [mousecal](https://github.com/Hydr0neFN/mousecal)：量出滑鼠感測器歪了幾度，再幫你校正
+- [tv-tip-sim](https://github.com/Hydr0neFN/tv-tip-sim)：電視的六種擺法一起搖，看哪幾種會倒
+- [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app)：揪團出遊當天，用手機看行程走到哪
+- [denba-app](https://github.com/Hydr0neFN/denba-app)：給小公司在 iPad 上管庫存、銷售和試用
+- [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator)：在 YouTube 上多一行即時翻譯字幕
+- [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance)：影片播放器設定，自動挑顯示卡跑得動的最好畫質
+- [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray)：兩個輕量的 Windows 程式，一個管 JONSBO 機殼螢幕，一個管 Audient iD4 錄音介面
+
+</details>
+
+<details>
+<summary><b>AI 實驗</b></summary>
+
+- [vk-amd-kit](https://github.com/Hydr0neFN/vk-amd-kit)：四個 patch，讓 llama.cpp 在 Radeon RX 9070 XT 上快 2 %。不多，但測了六輪，每輪都比較快
+- [colab-llmpoc-public](https://github.com/Hydr0neFN/colab-llmpoc-public)：在租來的 Colab 顯示卡上測語言模型的速度
+- [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench)：考 AI 模型的題庫，用程式對答案計分，不讓模型自己改自己的考卷
+- [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web)：用瀏覽器看我的 AI agent 共用的筆記
+- [claude-flightdeck](https://github.com/Hydr0neFN/claude-flightdeck)：scasella 做的 AI agent 即時儀表板，我改成自己要的版本
+- [DOWTrade](https://github.com/Hydr0neFN/DOWTrade)：另一個交易機器人，也停了
+
+</details>
 
 ---
 
-台灣人，在德國待過一年，現在住荷蘭。用中文或英文找我都可以，德文只會一點。
+有問題想問，或猜得到羅勒的澆水晶片為什麼會當機嗎？歡迎[開一則 issue](https://github.com/Hydr0neFN/Hydr0neFN/issues) 留言，中文、英文都可以。

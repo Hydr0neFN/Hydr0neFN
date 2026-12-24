@@ -1,69 +1,106 @@
 **English** · [繁體中文](README.zh-TW.md)
 
-# Yu-I Juan
+# Hi, I'm Yu-I
 
-I build small electronics, run my own servers, and spend a lot of time finding out why something that "works" doesn't.
-I study electrical engineering at [Hanze](https://www.hanze.nl/) in Groningen. Most of what is here started as an itch at home:
-a plant that needed water, a fan with a locked radio, a laptop chip that sat idle.
+I'm from Taiwan and study electrical engineering at [Hanze](https://www.hanze.nl/) in Groningen, the Netherlands.
+I design circuit boards, write the firmware for them, and run the home automation for two homes, one in Taiwan and one here.
+When something breaks, I find out why and write it down.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/smart-pet-door"><img src="img/pet-door.jpg" alt="A dog looks through the opened double-leaf pet door"></a><br><b>Pet door</b> that seals, opens by motor, and was demonstrated with a real dog</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ReactionTimeDuel"><img src="img/reaction-duel.jpg" alt="Aluminium suitcase with five LED rings, a round-start screen and four wired hand sticks"></a><br><b>Reaction game</b> in a suitcase, four players, picked for the Hanze Open Day</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="Basil in a bucket under four ring lights, with the controller board on the left"></a><br><b>Basil</b> that decides when it gets watered</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/smart-pet-door"><img src="img/pet-door.jpg" alt="A dog looks through the opened double-leaf pet door"></a><br><b>A pet door that shuts properly.</b> It opens by motor when its radar sees a pet coming, and keeps the heat in the rest of the day. My first-year group project: I led the team, and a real dog tested it live.</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/ReactionTimeDuel"><img src="img/reaction-duel.jpg" alt="Aluminium suitcase with five LED rings, a round-start screen and four wired hand sticks"></a><br><b>A reaction game in a suitcase.</b> Up to four players. When the lights turn yellow, the fastest hand wins. Picked for the Hanze Open Day.</td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="Orange LED controller board with an ESP32-C3 module and screw terminals"></a><br><b>LED controller</b>, a shared PCB design. I added the USB-C input that burned chips; the README explains why</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/ili9341-dead-quarter"><img src="img/dead-quarter.jpg" alt="Display whose right quarter shows stale colour bars while the self-test text says OK"></a><br><b>Display</b> with a dead quarter that passes every self-test</td>
-<td width="33%" valign="top"><a href="https://github.com/Hydr0neFN/PCDeskCYD"><img src="img/desk-panel.jpg" alt="Hand-held touch panel with buttons for the study lights and air conditioning"></a><br><b>Desk panel</b> for the lights and air conditioning</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/basil-growbox"><img src="img/basil.jpg" alt="Basil in a bucket under four ring lights, with the controller board on the left"></a><br><b>Basil that gets watered when it is dry.</b> A sensor checks the soil, and a small pump floods the tray from below.</td>
+<td width="50%" valign="top"><a href="https://github.com/Hydr0neFN/LightController"><img src="img/led-controller.jpg" alt="Orange LED controller board with an ESP32-C3 module and screw terminals"></a><br><b>A circuit board for LED strips.</b> Andrei drew the first version, I extended it. The chips that negotiate USB-C power kept burning out. I blamed the firmware. Andrei found the real cause: the 1 kΩ resistor feeding them took about 0.28 W at 20 V, more than it could handle.</td>
 </tr>
 </table>
 
-## Good stories first
+**Right now:** a small two-wheeled robot that balances itself, [analogue-pid-segway](https://github.com/ihoneypot/analogue-pid-segway). It is this period's project at Hanze, and I am building it with Andrei again.
 
-- **The Pi that crashed when I bumped the desk.** The logs were empty because they lived on the disk that dropped out. It now recovers by itself in 22 seconds, after I was wrong about it twice. → [rpi4-usb-ssd-resilience](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
-- **The board that answered ping while it kept crashing.** Ping is answered below my code, so it proved nothing. I found the trigger. The mechanism is still open. → [basil-growbox](https://github.com/Hydr0neFN/basil-growbox)
-- **The screen that says PASS with a quarter of it dead.** The test only reads back what it just drew. → [ili9341-dead-quarter](https://github.com/Hydr0neFN/ili9341-dead-quarter)
-- **Does a static IP lower your ping?** I measured both account types on one line at the same time. The median is the same. The spikes are not. → [hinet-dual-path-probe](https://github.com/Hydr0neFN/hinet-dual-path-probe) (in Chinese, with an English version)
+**Try one in your browser:** [Is your mouse sensor crooked?](https://mousecal.hydr0negnetwork.de) · [Will your TV fall over in an earthquake?](https://hydr0nefn.github.io/tv-tip-sim/) (in Chinese: press the red button)
 
-## Local AI on hardware I own
+## Three bugs that fooled me
 
-![Speed of llama.cpp on one RX 9070 XT, from the stock release to my build: 130 to 205 tokens per second for one request](https://raw.githubusercontent.com/Hydr0neFN/rx9070xt-llm-speed/main/docs/img/speed-ladder.png)
+### The broken screen that passed its test
 
-- [rx9070xt-llm-speed](https://github.com/Hydr0neFN/rx9070xt-llm-speed): how far one gaming GPU goes with a 35B model. 130 → 205 tok/s for a single request; four at once gain nothing, and the README shows that too.
-- [xdnakit](https://github.com/Hydr0neFN/xdnakit): puts the idle NPU in a Ryzen laptop to work. The Whisper-large encoder drops from about 13 to 0.17 CPU-seconds per 30 s of audio.
-- [vk-amd-kit](https://github.com/Hydr0neFN/vk-amd-kit): four Vulkan patches for llama.cpp on recent Radeon cards. Together +2 %. Small, but every one of the six test rounds was faster.
-- [colab-llmpoc-public](https://github.com/Hydr0neFN/colab-llmpoc-public): the benchmark scripts for the same model on a rented Colab GPU.
+<img src="img/dead-quarter.jpg" width="400" alt="Small screen with stale green and blue on the right quarter, while its test text says OK">
 
-## Things on my desk and walls
+The right quarter of this screen is stuck on an old picture. The test text on it still says OK.
+The chip inside was not the one the seller advertised, so my program was talking to it with the wrong driver.
+The test used that same driver, so it could not see the problem. With a different driver the whole screen worked.
+Now I fill the screen with one colour and check it with my own eyes.
 
-| | |
-|---|---|
-| [room-presence](https://github.com/Hydr0neFN/room-presence) | Which part of the room am I in? WiFi signal changes and phone Bluetooth, fused in Home Assistant |
-| [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD) | The Dutch sibling of the desk panel above: ESP32 touchscreen, LVGL, Home Assistant |
-| [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt) | Puts a Xiaomi monitor light bar in Home Assistant. A fork, with air sensors and reliability fixes added |
-| [powermon](https://github.com/Hydr0neFN/powermon) | Counts the blinks of an electricity meter and turns them into watts |
-| [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen) | A desk lamp that knows the CO₂ level, and a kitchen light with a presence radar |
-| [Duco](https://github.com/Hydr0neFN/Duco) | Trying to talk to a ventilation unit over 868 MHz. I got as far as recording the traffic; the notes say where it stopped |
-| [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest) | Two cameras that should aim a spotlight (too fragile, shelved), and the bench tests for the reaction game |
+[See the fault and the fix →](https://github.com/Hydr0neFN/ili9341-dead-quarter)
 
-## Small tools
+### The repair script that kept a disk offline
 
-| | |
-|---|---|
-| [mousecal](https://github.com/Hydr0neFN/mousecal) | Is your mouse sensor mounted crooked? This measures the angle in the browser |
-| [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray) | Lightweight Windows replacements: one for the JONSBO case-screen app, one tray app for the Audient iD4 |
-| [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance) | mpv setup that picks the best picture your GPU can keep up with, per video |
-| [tourplan](https://github.com/Hydr0neFN/tourplan) · [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app) | Group trips: pick a date that suits everybody, then follow the day on your phone |
-| [denba-app](https://github.com/Hydr0neFN/denba-app) | Stock, sales and trials on an iPad, for a small business |
-| [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator) | Second subtitle line on YouTube, translated live |
+A tiny computer on my desk, a Raspberry Pi, crashed whenever the desk got bumped. Its external disk had lost contact, and the logs that could explain the crash were on that disk.
+So I moved the system to a memory card and wrote a script that reconnects the disk. In a test, that took 22 seconds.
+Weeks later the disk dropped out for three seconds, and my script kept it offline for five hours. It was looking for the disk under its old name, and reset the USB connection every minute to try again.
+Now it finds the disk by its ID and waits longer between tries.
 
-## Letting language models check each other
+[Read what I got wrong →](https://github.com/Hydr0neFN/rpi4-usb-ssd-resilience)
 
-- [claude-bridges](https://github.com/Hydr0neFN/claude-bridges): lets one coding agent ask other models for a second opinion. [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web) is the browser side of the notes they share.
-- [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench): a benchmark whose answer keys come from solvers, so no model grades itself.
-- [trader](https://github.com/Hydr0neFN/trader) and [DOWTrade](https://github.com/Hydr0neFN/DOWTrade): two paper-trading bots, both stopped. The first made +7.06 % in 125 trading days while the S&P 500 fund SPY made +12.68 %. The write-ups are more useful than the bots were.
+### The plant controller that said it was fine
+
+The chip that waters my basil kept restarting, but it answered every ping, a basic "are you there?" over the network.
+That answer comes from a layer below my program. It said nothing about whether my program was running.
+With one program connected, the chip ran for 23 hours without a crash. Then I connected a second one and got three crashes in three minutes.
+Now only one program may connect. Why the second one crashes it, I still don't know.
+
+[Follow the hunt →](https://github.com/Hydr0neFN/basil-growbox)
+
+## How I like to work
+
+- **Measure before deciding.** Does a fixed internet address make online games faster? I ran both kinds side by side for almost a month, 106,748 samples. The typical game delay was 33 ms on both. But to Cloudflare, the slowest 1 % took over 4 ms on the fixed one and [over 193 ms on the other](https://github.com/Hydr0neFN/hinet-dual-path-probe/blob/main/README.en.md).
+- **Watch people use it.** [tourplan](https://github.com/Hydr0neFN/tourplan) helps a family pick a day for a trip. I simplified its calendar after seeing older testers get lost in it.
+- **Publish the failures.** My [trading bot](https://github.com/Hydr0neFN/trader) made 7.06 % with pretend money. Simply holding the US market made 12.68 %. The bot is retired, and the write-up is public.
+- **Get a second opinion.** I build with AI coding agents, so I made [a tool](https://github.com/Hydr0neFN/claude-bridges) that lets them ask other AI models to check the work.
+- **Get more out of what I have.** On [one gaming graphics card](https://github.com/Hydr0neFN/rx9070xt-llm-speed), an AI model now writes code at 205 tokens per second, up from 130. Four requests at once gained nothing. On [a laptop's idle AI chip](https://github.com/Hydr0neFN/xdnakit), the main step of speech recognition needs 0.17 seconds of processor time for 30 seconds of audio, down from about 13.
+
+## Everything else
+
+<details>
+<summary><b>Home and electronics</b></summary>
+
+- [PCDeskCYD](https://github.com/Hydr0neFN/PCDeskCYD) · [NLDeskCYD](https://github.com/Hydr0neFN/NLDeskCYD): touch panels for the lights and air conditioning in Taiwan, and for my desk in the Netherlands
+- [room-presence](https://github.com/Hydr0neFN/room-presence): works out which part of the room I am in, from WiFi and phone Bluetooth signals
+- [lightbar2mqtt](https://github.com/Hydr0neFN/lightbar2mqtt): connects a Xiaomi monitor light bar to Home Assistant. Based on ebinf's project; I added air sensors and reliability fixes
+- [powermon](https://github.com/Hydr0neFN/powermon): counts the blinks of an electricity meter and turns them into watts
+- [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen): a desk lamp that knows the CO₂ level, and a kitchen light that notices people
+- [kicad-intent-mcp](https://github.com/Hydr0neFN/kicad-intent-mcp): lets an AI draw circuit diagrams people can read, and lay out the board. Based on copper-kicad-mcp
+- [Duco](https://github.com/Hydr0neFN/Duco): an attempt to control a ventilation unit by radio. It never connected; the notes say where it stopped
+- [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest): a two-camera experiment I shelved, and the hardware tests for the reaction game
+
+</details>
+
+<details>
+<summary><b>Apps and small tools</b></summary>
+
+- [mousecal](https://github.com/Hydr0neFN/mousecal): measures how crooked your mouse sensor is, and helps you correct it
+- [tv-tip-sim](https://github.com/Hydr0neFN/tv-tip-sim): shakes six ways of setting up a TV, to see which ones fall
+- [tripcompanion-app](https://github.com/Hydr0neFN/tripcompanion-app): follow the day of a group trip on your phone
+- [denba-app](https://github.com/Hydr0neFN/denba-app): stock, sales and trials on an iPad, for a small business
+- [yt-subtitle-translator](https://github.com/Hydr0neFN/yt-subtitle-translator): a second subtitle line on YouTube, translated live
+- [mpv-adaptive-enhance](https://github.com/Hydr0neFN/mpv-adaptive-enhance): a video player setup that picks the best picture your graphics card can keep up with
+- [JonsPanel](https://github.com/Hydr0neFN/JonsPanel) · [id4-tray](https://github.com/Hydr0neFN/id4-tray): lightweight Windows apps for the JONSBO case screen and the Audient iD4 audio interface
+
+</details>
+
+<details>
+<summary><b>AI experiments</b></summary>
+
+- [vk-amd-kit](https://github.com/Hydr0neFN/vk-amd-kit): four patches that make llama.cpp 2 % faster on a Radeon RX 9070 XT. Small, but faster in all six test rounds
+- [colab-llmpoc-public](https://github.com/Hydr0neFN/colab-llmpoc-public): speed tests of a language model on a rented Colab graphics card
+- [solver-verified-bench](https://github.com/Hydr0neFN/solver-verified-bench): a test for AI models that is scored by code, so no model grades itself
+- [claude-memory-web](https://github.com/Hydr0neFN/claude-memory-web): a browser view of the notes my AI agents share
+- [claude-flightdeck](https://github.com/Hydr0neFN/claude-flightdeck): my version of scasella's live dashboard for AI coding agents
+- [DOWTrade](https://github.com/Hydr0neFN/DOWTrade): a second trading bot, also stopped
+
+</details>
 
 ---
 
-From Taiwan, by way of a year in Germany, now in the Netherlands. Write to me in Chinese or English; my German is basic.
+Questions, or an idea why the basil chip crashes? [Open an issue](https://github.com/Hydr0neFN/Hydr0neFN/issues) in Chinese or English.
