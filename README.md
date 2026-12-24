@@ -30,7 +30,7 @@ When something breaks, I find out why and write it down.
 The right quarter of this screen is stuck on an old picture. The test text on it still says OK.
 The chip inside was not the one the seller advertised, so my program was talking to it with the wrong driver.
 The test used that same driver, so it could not see the problem. With a different driver the whole screen worked.
-Now I fill the screen with one colour and check it with my own eyes.
+The lesson: a test that relies on the part it is testing will share its mistakes. I now verify a display by what the panel actually shows, not by what the program reports.
 
 [See the fault and the fix →](https://github.com/Hydr0neFN/ili9341-dead-quarter)
 
