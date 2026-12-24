@@ -17,6 +17,8 @@ When something breaks, I find out why and write it down.
 </tr>
 </table>
 
+**Right now:** a small two-wheeled robot that balances itself, [analogue-pid-segway](https://github.com/ihoneypot/analogue-pid-segway). It is this period's project at Hanze, and I am building it with Andrei again.
+
 **Try one in your browser:** [Is your mouse sensor crooked?](https://mousecal.hydr0negnetwork.de) · [Will your TV fall over in an earthquake?](https://hydr0nefn.github.io/tv-tip-sim/) (in Chinese: press the red button)
 
 ## Three bugs that fooled me
@@ -69,7 +71,6 @@ Now only one program may connect. Why the second one crashes it, I still don't k
 - [powermon](https://github.com/Hydr0neFN/powermon): counts the blinks of an electricity meter and turns them into watts
 - [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen): a desk lamp that knows the CO₂ level, and a kitchen light that notices people
 - [kicad-intent-mcp](https://github.com/Hydr0neFN/kicad-intent-mcp): lets an AI draw circuit diagrams people can read, and lay out the board. Based on copper-kicad-mcp
-- [analogue-pid-segway](https://github.com/Hydr0neFN/analogue-pid-segway): a friend's self-balancing robot. I review it and send firmware fixes
 - [Duco](https://github.com/Hydr0neFN/Duco): an attempt to control a ventilation unit by radio. It never connected; the notes say where it stopped
 - [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest): a two-camera experiment I shelved, and the hardware tests for the reaction game
 

@@ -17,6 +17,8 @@
 </tr>
 </table>
 
+**現在在做：** 會自己保持平衡的兩輪小車 [analogue-pid-segway](https://github.com/ihoneypot/analogue-pid-segway)，是 Hanze 這一期的專題，又和 Andrei 同一組。
+
 **打開瀏覽器就能玩：**[你的滑鼠感測器有沒有裝歪？](https://mousecal.hydr0negnetwork.de) · [地震來了，你家電視會不會倒？](https://hydr0nefn.github.io/tv-tip-sim/)
 
 ## 騙過我的三個 bug
@@ -69,7 +71,6 @@
 - [powermon](https://github.com/Hydr0neFN/powermon)：數電表閃了幾下，換算成瓦數
 - [CO2](https://github.com/Hydr0neFN/CO2) · [Kitchen](https://github.com/Hydr0neFN/Kitchen)：會量 CO₂ 濃度的檯燈，和知道有沒有人在的廚房燈
 - [kicad-intent-mcp](https://github.com/Hydr0neFN/kicad-intent-mcp)：讓 AI 畫出人看得懂的電路圖，再接著排電路板。改自 copper-kicad-mcp
-- [analogue-pid-segway](https://github.com/Hydr0neFN/analogue-pid-segway)：朋友做的自平衡車，我幫忙看程式，也幫忙修韌體的問題
 - [Duco](https://github.com/Hydr0neFN/Duco)：想用無線電控制通風機，最後沒連上，卡在哪裡寫在筆記裡
 - [CAMtest](https://github.com/Hydr0neFN/CAMtest) · [wholeTest](https://github.com/Hydr0neFN/wholeTest)：先擱著的雙鏡頭實驗，以及反應遊戲的硬體測試
 
